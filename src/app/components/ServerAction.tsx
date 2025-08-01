@@ -1,6 +1,7 @@
 'use client'
 import React, { useRef } from 'react'
 import { formAction } from '../actions/action'
+import SignInButton from './SignInButton'
 
 const ServerAction = () => {
   const formRef = useRef<HTMLFormElement>(null)
@@ -45,12 +46,7 @@ const ServerAction = () => {
               />
             </div>
             <div>
-              <button
-                className="w-full rounded-md bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                type="submit"
-              >
-                Sign Up
-              </button>
+              <SignInButton />
             </div>
           </form>
         </div>
