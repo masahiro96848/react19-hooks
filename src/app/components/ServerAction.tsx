@@ -1,6 +1,14 @@
 import React from 'react'
 
 const ServerAction = () => {
+  const formAction = async (formData: FormData) => {
+    'use server'
+    const username = formData.get('username')
+    const email = formData.get('email')
+    console.log('Server Action')
+    console.log(username)
+    console.log(email)
+  }
   return (
     <div className="flex flex-col items-center justify-center h-screen w-[30rem]">
       <div className="bg-white  shadow-lg rounded-lg p-8 w-full max-w-md">
@@ -8,7 +16,7 @@ const ServerAction = () => {
           <div className="text-center">
             <h2 className="text-2xl font-bold">アカウントの作成</h2>
           </div>
-          <form className="space-y-4">
+          <form className="space-y-4" action={formAction}>
             <div>
               <label className="block text-sm font-medium" htmlFor="username">
                 Username
