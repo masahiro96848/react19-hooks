@@ -1,4 +1,9 @@
+'use client'
+import { useActionState } from 'react'
+import { addToCart } from '../actions/action'
+
 const ActionState = () => {
+  const [message, formAction] = useActionState(addToCart, null)
   return (
     <div className="flex flex-col items-center justify-center h-screen w-[30rem]">
       <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
@@ -6,7 +11,7 @@ const ActionState = () => {
           <div className="text-center">
             <h2 className="text-2xl font-bold">ショッピングカート</h2>
           </div>
-          <form className="space-y-4">
+          <form className="space-y-4" action={formAction}>
             <div>
               <input type="hidden" name="itemID" value={'1'} />
             </div>
@@ -18,6 +23,7 @@ const ActionState = () => {
               >
                 カートに追加
               </button>
+              {message && message}
             </div>
           </form>
         </div>

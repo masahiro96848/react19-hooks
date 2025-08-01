@@ -12,3 +12,17 @@ export const formAction = async (formData: FormData) => {
   console.log(email)
   revalidatePath('/')
 }
+
+export const addToCart = async (
+  prevState: string | null,
+  formData?: FormData
+) => {
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+
+  const itemID = formData?.get('itemID')
+  if (itemID === '1') {
+    return 'カートに商品を追加しました'
+  }
+
+  revalidatePath('/')
+}
